@@ -140,6 +140,10 @@ async function haalVanServer() {
     if (!l || (s.bijgewerkt_ms || 0) > (l.bijgewerkt_ms || 0)) opId.set(s.id, s);
   }
   bewaarSessies([...opId.values()]);
+  // Lokale sessies die nog niet in de Sheet staan (bijv. van vóór de koppeling) alsnog versturen.
+  const opServer = new Set(res.sessies.map(s => s.id));
+  const ontbrekend = lokaal.filter(s => !opServer.has(s.id));
+  if (ontbrekend.length) { ontbrekend.forEach(s => zetInWachtrij(s.id)); synchroniseer(); }
   return true;
 }
 

@@ -36,8 +36,8 @@ De Sheet krijgt twee tabbladen: **Sessies** (één rij per sessie, incl. volledi
 
 Alles staat in `config.js`:
 - `RONDES`: per ronde de telefoon. De repo is openbaar, dus geen unlockcodes in de config: die staan op het uitgeprinte instructieblad.
-- `ALGEMEEN`: WhatsApp-contact, vaste tekst, artikellink.
-- `TAKEN`: de opdrachten. Placeholders zoals `{contact}` worden ingevuld; waarden in een ronde gaan voor op `ALGEMEEN`. Een ronde kan een eigen `taken: [...]` lijst krijgen.
+- `ALGEMEEN`: artikellink. WhatsApp-contact, vaste tekst en unlockcodes staan op het uitgeprinte instructieblad.
+- `TAKEN`: de opdrachten. Placeholders zoals `{artikelLink}` worden ingevuld; waarden in een ronde gaan voor op `ALGEMEEN`. Een ronde kan een eigen `taken: [...]` lijst krijgen.
 
 ## Output (CSV, één rij per opdracht)
 
