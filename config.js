@@ -4,7 +4,7 @@
 
 // Web-app-URL van het Google Apps Script (zie README). Leeg = alleen opslag in de browser.
 // Het wachtwoord staat NIET hier (de repo is openbaar); dat tik je één keer per apparaat in op de overzichtspagina.
-const SHEET_URL = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzQT5ijhDozZwF-6XmReAjCFH-0rb1a4_6zUkXtEJUmASej866MihvBXnmg-jcRhuJg/exec";
 //
 // Placeholders in een taaktekst, zoals {contact} of {artikelLink}, worden
 // ingevuld met de waarden hieronder. Een waarde in een ronde gaat
