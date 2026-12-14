@@ -2,10 +2,10 @@
 //  CONFIGURATIE — pas dit bestand aan voor je experiment.
 // ============================================================
 //
-// Placeholders in een taaktekst, zoals {code} of {contact}, worden
+// Placeholders in een taaktekst, zoals {contact} of {artikelLink}, worden
 // ingevuld met de waarden hieronder. Een waarde in een ronde gaat
 // voor op dezelfde waarde in ALGEMEEN, dus je kunt per ronde/telefoon
-// bijvoorbeeld een andere unlockcode, ander contact of ander artikel geven.
+// bijvoorbeeld een ander contact of ander artikel geven.
 
 const ALGEMEEN = {
   contact: "......",          // naam van het WhatsApp-contact
