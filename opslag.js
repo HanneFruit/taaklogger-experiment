@@ -103,7 +103,7 @@ async function serverVerzoek(body, pw = wachtwoord()) {
 let syncLoopt = false, syncOpnieuw = false;
 async function synchroniseer() {
   if (!serverActief()) return zetStatus("uit");
-  if (!wachtwoord()) return zetStatus("geen-wachtwoord", "Nog geen wachtwoord ingesteld (zie Overzicht)");
+  if (!wachtwoord()) return zetStatus("geen-wachtwoord", "Nog geen werkend wachtwoord op dit apparaat (vul het in onderaan Overzicht)");
   if (syncLoopt) { syncOpnieuw = true; return; }
   syncLoopt = true;
   try {

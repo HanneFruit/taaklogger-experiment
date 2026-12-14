@@ -91,7 +91,13 @@ $("pwOpslaan").onclick = async () => {
   if (!serverActief()) { localStorage.setItem(PW_SLEUTEL, pw); return alert("Opgeslagen, maar SHEET_URL is nog leeg."); }
   try {
     const res = await serverVerzoek({ actie: "test" }, pw);
-    if (!res.ok) return alert(res.fout || "Test mislukt");
+    if (!res.ok) {
+      const uitleg = res.fout === "Verkeerd wachtwoord"
+        ? "Het wachtwoord klopt niet met WACHTWOORD in je Apps Script (gepubliceerde versie). Nog niets opgeslagen."
+        : (res.fout || "Test mislukt");
+      $("syncregel").textContent = "❌ " + uitleg; $("syncregel").style.color = "#dc2626";
+      return alert(uitleg);
+    }
     localStorage.setItem(PW_SLEUTEL, pw);
     alert("Verbinding werkt!");
     await laadVanServer();
