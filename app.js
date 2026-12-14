@@ -22,8 +22,7 @@ function initStart() {
   $("ronde").onchange = () => { $("telefoon").value = rondeConfig($("ronde").value).telefoon || ""; checkAlGedaan(); };
   $("persoon").oninput = checkAlGedaan;
 
-  const namen = [...new Set(laadSessies().map(s => s.persoon))].sort();
-  $("bekendePersonen").innerHTML = namen.map(n => `<option value="${n.replace(/"/g, "&quot;")}">`).join("");
+  vulNamen();
 
   const actiefId = localStorage.getItem(ACTIEF_SLEUTEL);
   const actief = laadSessies().find(s => s.id === actiefId && s.status === "bezig");
@@ -34,6 +33,11 @@ function initStart() {
     $("knopNegeer").onclick = () => $("hervat").classList.add("verborgen");
   }
   $("knopStart").onclick = startNieuw;
+}
+
+function vulNamen() {
+  const namen = [...new Set(laadSessies().map(s => s.persoon))].sort();
+  $("bekendePersonen").innerHTML = namen.map(n => `<option value="${n.replace(/"/g, "&quot;")}">`).join("");
 }
 
 function checkAlGedaan() {
@@ -157,4 +161,15 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && sessie && sessie.status === "bezig") vraagWakeLock();
 });
 
+// Synchronisatiestatus tonen
+const SYNC_ICOON = { uit: "💾", "geen-wachtwoord": "⚠️", bezig: "⏳", ok: "☁️", wacht: "📴", fout: "❌" };
+opSyncStatus((st, tekst) => {
+  document.querySelectorAll(".syncregel").forEach(el => {
+    el.textContent = st === "uit" ? "Alleen opgeslagen in deze browser" : `${SYNC_ICOON[st] || ""} ${tekst || ""}`;
+    el.style.color = st === "fout" || st === "geen-wachtwoord" ? "#dc2626" : "";
+  });
+});
+
 initStart();
+synchroniseer();
+haalVanServer().then(ok => { if (ok) { vulNamen(); checkAlGedaan(); } }).catch(() => {});

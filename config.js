@@ -1,6 +1,10 @@
 // ============================================================
 //  CONFIGURATIE — pas dit bestand aan voor je experiment.
 // ============================================================
+
+// Web-app-URL van het Google Apps Script (zie README). Leeg = alleen opslag in de browser.
+// Het wachtwoord staat NIET hier (de repo is openbaar); dat tik je één keer per apparaat in op de overzichtspagina.
+const SHEET_URL = "";
 //
 // Placeholders in een taaktekst, zoals {contact} of {artikelLink}, worden
 // ingevuld met de waarden hieronder. Een waarde in een ronde gaat

@@ -17,7 +17,18 @@ Of lokaal:
 4. **Volgende** logt het begin van de volgende opdracht. **Vorige** maakt de laatste overgang ongedaan: de vorige opdracht loopt dan gewoon door alsof er niet geklikt is.
 5. Bij de laatste opdracht wordt de knop **Afronden**. Daarna kun je CSV/JSON downloaden.
 
-Elke klik wordt meteen in de browseropslag (localStorage) bewaard. Sluit je per ongeluk de tab, dan kun je bij openen **Doorgaan**.
+Elke klik wordt meteen in de browseropslag (localStorage) bewaard én, als de Google Sheet is gekoppeld, naar de Sheet gestuurd. Zonder internet blijven klikken in een wachtrij staan en worden ze later alsnog verstuurd. Sluit je per ongeluk de tab, dan kun je bij openen **Doorgaan**.
+
+## Google Sheet koppelen (centrale opslag)
+
+1. Maak een nieuwe Google Sheet (bijv. "Taaklogger data").
+2. Kies **Extensies → Apps Script**, wis wat er staat en plak de inhoud van [`apps-script/Code.gs`](apps-script/Code.gs).
+3. Verander bovenaan `WACHTWOORD` in een eigen wachtwoord en sla op.
+4. **Implementeren → Nieuwe implementatie** → type **Web-app**. Uitvoeren als: **Ik**. Wie heeft toegang: **Iedereen**. Klik Implementeren en geef toestemming.
+5. Kopieer de web-app-URL (eindigt op `/exec`) en zet die in `config.js` bij `SHEET_URL`.
+6. Open op elk apparaat `overzicht.html`, vul het wachtwoord in en klik **Opslaan & testen**.
+
+De Sheet krijgt twee tabbladen: **Sessies** (één rij per sessie, incl. volledige JSON) en **Taken** (één rij per opdracht, zelfde kolommen als de CSV). Pas je later `Code.gs` aan, kies dan *Implementaties beheren → bewerken → nieuwe versie*, zodat de URL hetzelfde blijft.
 
 `overzicht.html` toont per persoon welke rondes af zijn, en heeft downloads van alles, wissen per sessie en import van JSON van een ander apparaat.
 

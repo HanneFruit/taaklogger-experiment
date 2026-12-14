@@ -48,8 +48,8 @@ $("sessies").onclick = e => {
   if (b.dataset.json) downloadJSON(vind(b.dataset.json));
   if (b.dataset.weg) {
     const s = vind(b.dataset.weg);
-    if (confirm(`Sessie van ${s.persoon} (ronde ${s.ronde}, ${s.datum}) wissen? Download hem eerst als je hem wilt bewaren.`)) {
-      verwijderSessie(s.id); render();
+    if (confirm(`Sessie van ${s.persoon} (ronde ${s.ronde}, ${s.datum}) overal wissen, ook in de Google Sheet? Download hem eerst als je hem wilt bewaren.`)) {
+      wisOveral(s.id).then(render).catch(err => alert("Wissen mislukt: " + err.message));
     }
   }
 };
@@ -66,7 +66,7 @@ $("import").onchange = async e => {
     try {
       const data = JSON.parse(await f.text());
       for (const s of Array.isArray(data) ? data : [data]) {
-        if (s && s.id && Array.isArray(s.events) && !ids.has(s.id)) { lijst.push(s); ids.add(s.id); nieuw++; }
+        if (s && s.id && Array.isArray(s.events) && !ids.has(s.id)) { lijst.push(s); ids.add(s.id); zetInWachtrij(s.id); nieuw++; }
       }
     } catch (err) { alert(`Kon ${f.name} niet lezen.`); }
   }
@@ -74,6 +74,41 @@ $("import").onchange = async e => {
   e.target.value = "";
   alert(`${nieuw} sessie(s) geïmporteerd.`);
   render();
+  synchroniseer();
 };
 
+// ---------- Synchronisatie & instellingen ----------
+opSyncStatus((st, tekst) => {
+  $("syncregel").textContent = st === "uit" ? "Geen Google Sheet ingesteld: alleen opslag in deze browser." : tekst || "";
+  $("syncregel").style.color = st === "fout" || st === "geen-wachtwoord" ? "#dc2626" : "";
+});
+$("urlInfo").textContent = serverActief()
+  ? "Gekoppeld aan Google Sheet (SHEET_URL in config.js)."
+  : "SHEET_URL in config.js is nog leeg: er wordt alleen in deze browser opgeslagen.";
+$("pw").value = wachtwoord();
+$("pwOpslaan").onclick = async () => {
+  const pw = $("pw").value;
+  if (!serverActief()) { localStorage.setItem(PW_SLEUTEL, pw); return alert("Opgeslagen, maar SHEET_URL is nog leeg."); }
+  try {
+    const res = await serverVerzoek({ actie: "test" }, pw);
+    if (!res.ok) return alert(res.fout || "Test mislukt");
+    localStorage.setItem(PW_SLEUTEL, pw);
+    alert("Verbinding werkt!");
+    await laadVanServer();
+    synchroniseer();
+  } catch (e) { alert("Geen verbinding met de Google Sheet."); }
+};
+
+async function laadVanServer() {
+  try {
+    if (await haalVanServer()) $("syncregel").textContent = `☁️ Bijgewerkt uit Google Sheet om ${new Date().toLocaleTimeString("nl-NL")}`;
+  } catch (e) {
+    $("syncregel").textContent = "❌ Ophalen uit Google Sheet mislukt: " + e.message;
+    $("syncregel").style.color = "#dc2626";
+  }
+  render();
+}
+
 render();
+synchroniseer();
+laadVanServer();

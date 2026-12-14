@@ -8,6 +8,12 @@ function laadSessies() {
 }
 function bewaarSessies(lijst) { localStorage.setItem(OPSLAG_SLEUTEL, JSON.stringify(lijst)); }
 function bewaarSessie(s) {
+  s.bijgewerkt_ms = Date.now();
+  bewaarLokaal(s);
+  zetInWachtrij(s.id);
+  synchroniseer();
+}
+function bewaarLokaal(s) {
   const lijst = laadSessies();
   const i = lijst.findIndex(x => x.id === s.id);
   if (i >= 0) lijst[i] = s; else lijst.push(s);
@@ -64,3 +70,87 @@ function bestandsbasis(s) {
 }
 function downloadCSV(s) { download(bestandsbasis(s) + ".csv", naarCSV(sessieNaarRijen(s)), "text/csv"); }
 function downloadJSON(s) { download(bestandsbasis(s) + ".json", JSON.stringify(s, null, 2), "application/json"); }
+
+// ---------- Synchronisatie met de Google Sheet ----------
+const WACHTRIJ_SLEUTEL = "taaklogger_wachtrij";
+const PW_SLEUTEL = "taaklogger_pw";
+
+function wachtwoord() { return localStorage.getItem(PW_SLEUTEL) || ""; }
+function serverActief() { return typeof SHEET_URL !== "undefined" && !!SHEET_URL; }
+function wachtrij() { try { return JSON.parse(localStorage.getItem(WACHTRIJ_SLEUTEL)) || []; } catch (e) { return []; } }
+function zetInWachtrij(id) {
+  const q = wachtrij(); if (!q.includes(id)) q.push(id);
+  localStorage.setItem(WACHTRIJ_SLEUTEL, JSON.stringify(q));
+}
+function uitWachtrij(id) { localStorage.setItem(WACHTRIJ_SLEUTEL, JSON.stringify(wachtrij().filter(x => x !== id))); }
+
+// Status voor de interface: "uit", "geen-wachtwoord", "bezig", "ok", "wacht", "fout"
+let syncStatus = "uit";
+const syncLuisteraars = [];
+function zetStatus(st, tekst) { syncStatus = st; syncLuisteraars.forEach(f => f(st, tekst)); }
+function opSyncStatus(f) { syncLuisteraars.push(f); }
+
+async function serverVerzoek(body, pw = wachtwoord()) {
+  // text/plain voorkomt een CORS-preflight, die Apps Script niet ondersteunt.
+  const r = await fetch(SHEET_URL, {
+    method: "POST", redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(Object.assign({ pw }, body)),
+  });
+  return r.json();
+}
+
+let syncLoopt = false, syncOpnieuw = false;
+async function synchroniseer() {
+  if (!serverActief()) return zetStatus("uit");
+  if (!wachtwoord()) return zetStatus("geen-wachtwoord", "Nog geen wachtwoord ingesteld (zie Overzicht)");
+  if (syncLoopt) { syncOpnieuw = true; return; }
+  syncLoopt = true;
+  try {
+    do {
+      syncOpnieuw = false;
+      for (const id of wachtrij()) {
+        const s = laadSessies().find(x => x.id === id);
+        if (!s) { uitWachtrij(id); continue; }
+        zetStatus("bezig", `Opslaan… (${wachtrij().length} in wachtrij)`);
+        const versie = s.bijgewerkt_ms;
+        const res = await serverVerzoek({ actie: "opslaan", sessie: s });
+        if (!res.ok) { zetStatus("fout", res.fout || "Opslaan mislukt"); return; }
+        const nu = laadSessies().find(x => x.id === id);
+        if (!nu || nu.bijgewerkt_ms === versie) uitWachtrij(id);
+      }
+    } while (syncOpnieuw || wachtrij().length);
+    zetStatus("ok", "Opgeslagen in Google Sheet");
+  } catch (e) {
+    zetStatus("wacht", `Geen verbinding, ${wachtrij().length} wachtend (probeert opnieuw)`);
+  } finally {
+    syncLoopt = false;
+  }
+}
+
+// Haal alle sessies uit de Sheet en voeg ze samen met de lokale (nieuwste versie wint).
+async function haalVanServer() {
+  if (!serverActief() || !wachtwoord()) return false;
+  const res = await serverVerzoek({ actie: "lijst" });
+  if (!res.ok) throw new Error(res.fout || "Ophalen mislukt");
+  const lokaal = laadSessies();
+  const opId = new Map(lokaal.map(s => [s.id, s]));
+  for (const s of res.sessies) {
+    const l = opId.get(s.id);
+    if (!l || (s.bijgewerkt_ms || 0) > (l.bijgewerkt_ms || 0)) opId.set(s.id, s);
+  }
+  bewaarSessies([...opId.values()]);
+  return true;
+}
+
+async function wisOveral(id) {
+  if (serverActief() && wachtwoord()) {
+    const res = await serverVerzoek({ actie: "wis", id });
+    if (!res.ok) throw new Error(res.fout || "Wissen mislukt");
+  }
+  uitWachtrij(id);
+  verwijderSessie(id);
+}
+
+setInterval(() => { if (wachtrij().length) synchroniseer(); }, 15000);
+window.addEventListener("online", synchroniseer);
