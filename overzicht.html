@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overzicht — taaklogger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="breed">
+  <div class="nav"><a href="index.html">&larr; Naar de logger</a></div>
+  <h1>Overzicht</h1>
+  <p class="sub">Groen = afgerond, geel = gestart maar niet afgerond, grijs = nog niet gedaan. Gebaseerd op de sessies die op dit apparaat zijn opgeslagen (plus geïmporteerde).</p>
+  <div class="tabelwrap"><table id="matrix"></table></div>
+
+  <div class="rij">
+    <button class="primair klein" id="alleCSV">Alles als CSV</button>
+    <button class="grijs klein" id="alleJSON">Alles als JSON (back-up)</button>
+    <label class="grijs klein" style="margin:0;padding:10px 14px;border-radius:12px;background:#e2e5ea;cursor:pointer;font-weight:600">
+      Importeer JSON <input type="file" id="import" accept=".json,application/json" multiple style="display:none">
+    </label>
+  </div>
+  <p class="sub">Importeren voegt sessies van een ander apparaat toe (bijv. als twee telefoons tegelijk loggen). Dubbele sessies worden overgeslagen.</p>
+
+  <h2>Alle sessies</h2>
+  <div class="tabelwrap"><table id="sessies"></table></div>
+</main>
+<script src="config.js"></script>
+<script src="opslag.js"></script>
+<script src="overzicht.js"></script>
+</body>
+</html>

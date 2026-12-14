@@ -1,0 +1,33 @@
+# Taaklogger experiment
+
+Simpele statische website om tijdens het telefoon-experiment bij te houden wanneer elke opdracht begint, zodat je een tijdlijn kunt leggen naast de logs van de telefoon.
+
+## Gebruik
+
+1. Start een lokale server in deze map:
+   ```
+   python -m http.server 8000
+   ```
+2. Open op de telefoon `http://<ip-van-je-laptop>:8000` (zelfde wifi), of op de laptop `http://localhost:8000`.
+   `index.html` direct openen werkt ook, maar dan blijft het scherm niet automatisch aan.
+3. Vul naam, datum, ronde (telefoon wordt automatisch ingevuld) in en druk op **Start**.
+4. **Volgende** logt het begin van de volgende opdracht. **Vorige** maakt de laatste overgang ongedaan: de vorige opdracht loopt dan gewoon door alsof er niet geklikt is.
+5. Bij de laatste opdracht wordt de knop **Afronden**. Daarna kun je CSV/JSON downloaden.
+
+Elke klik wordt meteen in de browseropslag (localStorage) bewaard. Sluit je per ongeluk de tab, dan kun je bij openen **Doorgaan**.
+
+`overzicht.html` toont per persoon welke rondes af zijn, en heeft downloads van alles, wissen per sessie en import van JSON van een ander apparaat.
+
+## Aanpassen
+
+Alles staat in `config.js`:
+- `RONDES`: per ronde de telefoon en unlockcode.
+- `ALGEMEEN`: WhatsApp-contact, vaste tekst, artikellink.
+- `TAKEN`: de opdrachten. Placeholders zoals `{code}` worden ingevuld; waarden in een ronde gaan voor op `ALGEMEEN`. Een ronde kan een eigen `taken: [...]` lijst krijgen.
+
+## Output (CSV, één rij per opdracht)
+
+`sessie_id, persoon, datum, ronde, telefoon, taak_nr, taak_id, start_iso, start_ms, eind_iso, eind_ms, duur_s`
+
+Tijden zijn UTC (ISO 8601 met milliseconden) en Unix-tijd in ms. Eind = start van de volgende opdracht (of het moment van afronden).
+De JSON bevat daarnaast een lijst `correcties` met elke Vorige-klik.

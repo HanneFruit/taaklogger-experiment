@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Taaklogger experiment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <!-- Startscherm -->
+  <section id="start">
+    <div class="nav"><a href="overzicht.html">Overzicht &amp; downloads</a></div>
+    <h1>Taaklogger experiment</h1>
+    <div id="hervat" class="melding verborgen">
+      Er loopt nog een sessie van <b id="hervatNaam"></b>.
+      <div class="rij">
+        <button class="primair klein" id="knopHervat">Doorgaan</button>
+        <button class="grijs klein" id="knopNegeer">Nieuwe sessie</button>
+      </div>
+    </div>
+    <label for="persoon">Naam proefpersoon</label>
+    <input id="persoon" autocomplete="off" list="bekendePersonen">
+    <datalist id="bekendePersonen"></datalist>
+    <label for="datum">Datum</label>
+    <input id="datum" type="date">
+    <label for="ronde">Ronde</label>
+    <select id="ronde"></select>
+    <label for="telefoon">Type telefoon</label>
+    <input id="telefoon" autocomplete="off">
+    <div id="alGedaan" class="melding verborgen"></div>
+    <button class="primair vol" id="knopStart">Start</button>
+  </section>
+
+  <!-- Taakscherm -->
+  <section id="taakscherm" class="verborgen" style="display:flex;flex-direction:column;flex:1">
+    <div class="kop">
+      <span id="info"></span>
+      <span>Taak: <span class="klok" id="klok">0:00</span></span>
+    </div>
+    <div class="balk"><div id="voortgang"></div></div>
+    <div class="taak">
+      <div class="nr" id="taakNr"></div>
+      <div id="taakTekst"></div>
+    </div>
+    <div class="knoppen">
+      <button class="grijs vorige" id="knopVorige">&larr; Vorige</button>
+      <button class="primair" id="knopVolgende">Volgende &rarr;</button>
+    </div>
+    <button class="grijs klein" id="knopStop" style="margin-top:12px">Vroegtijdig afronden</button>
+  </section>
+
+  <!-- Eindscherm -->
+  <section id="eind" class="verborgen">
+    <h1>Opgeslagen</h1>
+    <p id="eindInfo"></p>
+    <button class="primair vol" id="dlCSV">Download CSV</button>
+    <button class="grijs vol" id="dlJSON">Download JSON</button>
+    <button class="groen vol" id="knopNieuw">Nieuwe sessie</button>
+    <p class="sub" style="margin-top:16px">De sessie staat ook in de browseropslag; je kunt hem later downloaden via <a href="overzicht.html">Overzicht</a>.</p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="opslag.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
