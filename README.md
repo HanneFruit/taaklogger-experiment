@@ -30,6 +30,8 @@ Elke klik wordt meteen in de browseropslag (localStorage) bewaard én, als de Go
 
 De Sheet krijgt twee tabbladen: **Sessies** (één rij per sessie, incl. volledige JSON) en **Taken** (één rij per opdracht, zelfde kolommen als de CSV). Pas je later `Code.gs` aan, kies dan *Implementaties beheren → bewerken → nieuwe versie*, zodat de URL hetzelfde blijft.
 
+`resultaten.html` toont grafieken: een tijdlijn per sessie, de duur per opdracht per telefoon, een vergelijking per persoon over telefoons en een tabel met totale duur. Als je opdrachten toevoegt, zet ze dan in `GROEPEN` bovenin `resultaten.js` (bepaalt de kleur in de tijdlijn).
+
 `overzicht.html` toont per persoon welke rondes af zijn, en heeft downloads van alles, wissen per sessie en import van JSON van een ander apparaat.
 
 ## Aanpassen

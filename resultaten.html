@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultaten — taaklogger</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .viz-root {
+    --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+    --grid: #ececec; --axis: #c9c9c9;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+  }
+  .kaart { background: var(--surface-1); border-radius: 14px; padding: 16px; margin: 12px 0 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .kaart h2 { margin: 0 0 4px; }
+  .kaart .sub { margin-bottom: 10px; }
+  .filters { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; background: #fff; padding: 12px 16px; border-radius: 14px; font-size: .95rem; }
+  .filters label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 500; }
+  .filters input[type=checkbox] { width: auto; }
+  .filters select { width: auto; padding: 6px 10px; font-size: .95rem; }
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: var(--text-secondary); margin: 6px 0 8px; }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+  .legenda i.rond { border-radius: 50%; }
+  svg text { font-family: inherit; }
+  #tooltip { position: fixed; pointer-events: none; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px 10px; font-size: .85rem; box-shadow: 0 4px 12px rgba(0,0,0,.12); display: none; z-index: 10; max-width: 260px; }
+  #tooltip b { font-size: 1rem; }
+  #tooltip .lijn { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .leeg { color: var(--text-secondary); padding: 20px 0; }
+</style>
+</head>
+<body>
+<main class="breed viz-root">
+  <div class="nav"><a href="index.html">Logger</a><a href="overzicht.html">Overzicht</a><b>Resultaten</b></div>
+  <h1>Resultaten</h1>
+  <div class="sub syncregel" id="status"></div>
+
+  <div class="filters">
+    <label><input type="checkbox" id="alleenAf" checked> Alleen afgeronde sessies</label>
+    <span id="telFilters"></span>
+    <label>Persoon <select id="persoonKeuze"></select></label>
+    <button class="grijs klein" id="ververs">Ververs</button>
+  </div>
+
+  <section class="kaart">
+    <h2>Tijdlijn per sessie</h2>
+    <div class="sub">Eén balk per sessie, opgedeeld per opdracht (nummer in de balk). Minuten sinds de eerste opdracht.</div>
+    <div class="legenda" id="legTijdlijn"></div>
+    <div id="tijdlijn"></div>
+  </section>
+
+  <section class="kaart">
+    <h2>Duur per opdracht, per telefoon</h2>
+    <div class="sub">Elke stip is één sessie. Zie je per opdracht de kleuren uit elkaar liggen, dan maakt de telefoon verschil.</div>
+    <div class="legenda" id="legStippen"></div>
+    <div id="stippen"></div>
+  </section>
+
+  <section class="kaart">
+    <h2>Per persoon: dezelfde opdracht op verschillende telefoons</h2>
+    <div class="sub" id="persoonUitleg">Kies een persoon in de filters hierboven.</div>
+    <div class="legenda" id="legPersoon"></div>
+    <div id="perPersoon"></div>
+  </section>
+
+  <section class="kaart">
+    <h2>Totale duur per persoon en telefoon</h2>
+    <div class="sub">Van start eerste opdracht tot afronden (mm:ss). Bij meerdere sessies op dezelfde telefoon staan ze naast elkaar.</div>
+    <div class="tabelwrap"><table id="tabel"></table></div>
+  </section>
+</main>
+<div id="tooltip"></div>
+<script src="config.js"></script>
+<script src="opslag.js"></script>
+<script src="resultaten.js"></script>
+</body>
+</html>
