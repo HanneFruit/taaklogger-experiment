@@ -13,19 +13,20 @@ const ALGEMEEN = {
   artikelLink: "https://www.nrc.nl/nieuws/2026/12/02/als-de-sint-niet-blijkt-te-bestaan-ik-mag-niet-liegen-maar-mijn-ouders-liegen-wel-a4942821",
 };
 
-// Elke ronde hoort bij één telefoon. Vul de telefoonnaam en de code in.
+// Elke ronde hoort bij één telefoon. Vul de telefoonnaam in.
+// LET OP: deze repo is openbaar, zet hier dus geen unlockcodes neer.
 // Optioneel: geef een ronde een eigen `taken: [...]` lijst als die ronde
 // andere opdrachten heeft dan de standaardlijst hieronder.
 const RONDES = [
-  { ronde: 1, telefoon: "Telefoon A", code: "0000" },
-  { ronde: 2, telefoon: "Telefoon B", code: "0000" },
-  { ronde: 3, telefoon: "Telefoon C", code: "0000" },
+  { ronde: 1, telefoon: "Telefoon A" },
+  { ronde: 2, telefoon: "Telefoon B" },
+  { ronde: 3, telefoon: "Telefoon C" },
 ];
 
 // Standaard takenlijst. `id` is een korte naam die in de CSV komt;
 // `tekst` is wat de proefpersoon op het scherm ziet (HTML mag).
 const TAKEN = [
-  { id: "unlock_start", tekst: "Unlock de telefoon, de code is: <b>{code}</b>" },
+  { id: "unlock_start", tekst: "Unlock de telefoon. De code staat op je uitgeprinte instructieblad." },
   { id: "timer_zetten", tekst: "Zet een timer van twee minuten. Wanneer de timer gaat mag je hem uitzetten hoe je wilt, ga wel hierna meteen verder met de volgende opdracht." },
   { id: "lopen_gang", tekst: "Loop de tijd van de timer die je net gezet hebt over de gang hier, blijf gelijkvloers. Loop op je normale tempo een beetje heen en weer." },
   { id: "trap", tekst: "Loop naar de begane grond, en ook weer naar boven." },

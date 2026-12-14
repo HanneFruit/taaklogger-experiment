@@ -4,6 +4,9 @@ Simpele statische website om tijdens het telefoon-experiment bij te houden wanne
 
 ## Gebruik
 
+Online: **https://hannefruit.github.io/taaklogger-experiment/** (GitHub Pages).
+
+Of lokaal:
 1. Start een lokale server in deze map:
    ```
    python -m http.server 8000
@@ -21,9 +24,9 @@ Elke klik wordt meteen in de browseropslag (localStorage) bewaard. Sluit je per 
 ## Aanpassen
 
 Alles staat in `config.js`:
-- `RONDES`: per ronde de telefoon en unlockcode.
+- `RONDES`: per ronde de telefoon. De repo is openbaar, dus geen unlockcodes in de config: die staan op het uitgeprinte instructieblad.
 - `ALGEMEEN`: WhatsApp-contact, vaste tekst, artikellink.
-- `TAKEN`: de opdrachten. Placeholders zoals `{code}` worden ingevuld; waarden in een ronde gaan voor op `ALGEMEEN`. Een ronde kan een eigen `taken: [...]` lijst krijgen.
+- `TAKEN`: de opdrachten. Placeholders zoals `{contact}` worden ingevuld; waarden in een ronde gaan voor op `ALGEMEEN`. Een ronde kan een eigen `taken: [...]` lijst krijgen.
 
 ## Output (CSV, één rij per opdracht)
 
