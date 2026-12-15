@@ -21,8 +21,8 @@ const ALGEMEEN = {
 // andere opdrachten heeft dan de standaardlijst hieronder.
 const RONDES = [
   { ronde: 1, telefoon: "iPhone 1" },
-  { ronde: 2, telefoon: "iPhone 2" },
-  { ronde: 3, telefoon: "Android 1" },
+  { ronde: 2, telefoon: "Android 1" },
+  { ronde: 3, telefoon: "iPhone 2" },
 ];
 
 // Standaard takenlijst. `id` is een korte naam die in de CSV komt;

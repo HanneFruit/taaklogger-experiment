@@ -140,6 +140,7 @@ async function haalVanServer() {
     if (!l || (s.bijgewerkt_ms || 0) > (l.bijgewerkt_ms || 0)) opId.set(s.id, s);
   }
   bewaarSessies([...opId.values()]);
+  corrigeerRondes();
   // Lokale sessies die nog niet in de Sheet staan (bijv. van vóór de koppeling) alsnog versturen.
   const opServer = new Set(res.sessies.map(s => s.id));
   const ontbrekend = lokaal.filter(s => !opServer.has(s.id));
@@ -158,3 +159,20 @@ async function wisOveral(id) {
 
 setInterval(() => { if (wachtrij().length) synchroniseer(); }, 15000);
 window.addEventListener("online", synchroniseer);
+
+// De ronde volgt uit de telefoon (zie RONDES). Sessies waarvan de ronde niet meer klopt
+// (bijv. na het omwisselen van ronde 2 en 3) worden aangepast en opnieuw naar de Sheet gestuurd.
+function corrigeerRondes() {
+  const lijst = laadSessies();
+  let aangepast = 0;
+  for (const s of lijst) {
+    const r = RONDES.find(r => r.telefoon === s.telefoon);
+    if (r && s.ronde !== r.ronde) {
+      (s.correcties = s.correcties || []).push({ ronde_was: s.ronde, ronde_wordt: r.ronde, op_iso: new Date().toISOString() });
+      s.ronde = r.ronde; s.bijgewerkt_ms = Date.now(); zetInWachtrij(s.id); aangepast++;
+    }
+  }
+  if (aangepast) { bewaarSessies(lijst); synchroniseer(); }
+  return aangepast;
+}
+corrigeerRondes();
